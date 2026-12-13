@@ -23,7 +23,7 @@ struct DiscoverySourcePanel: View {
                 Spacer()
                 Button(action: onClose) {
                     Image(systemName: "xmark").font(.subheadline.weight(.semibold))
-                        .frame(width: 36, height: 36).background(.thinMaterial, in: Circle())
+                        .frame(width: 36, height: 36).moonControlGlass(in: Circle())
                 }.buttonStyle(.plain).accessibilityLabel("收起内容源")
             }.padding(18)
             Divider()
@@ -102,7 +102,7 @@ struct DiscoverySourcePanel: View {
             }.scrollIndicators(.hidden).accessibilityIdentifier("source-sidebar-scroll")
         }
         .background { OptionalMediaBackground(target: .sourcePanel) }
-        .background(.regularMaterial)
+        .moonContentSurface(in: Rectangle())
         .sheet(item: $editingSource) { SourceConfigurationView(source: $0) }
         .sheet(isPresented: $addingSource) { AddDiscoverySourceView() }
         .sheet(isPresented: $addingLinks) { AddDiscoveryLinksView() }

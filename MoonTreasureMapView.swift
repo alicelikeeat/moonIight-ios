@@ -64,7 +64,7 @@ struct MoonTreasureMapView: View {
                             Button { withAnimation(MoonTheme.Motion.quick) { controlsVisible = true } } label: {
                                 Image(systemName: "slider.horizontal.3")
                                     .frame(width: 38, height: 38)
-                                    .background(.ultraThinMaterial, in: Circle())
+                                    .moonControlGlass(in: Circle())
                             }.padding(12)
                         }
                     }
@@ -134,7 +134,7 @@ struct MoonTreasureMapView: View {
                 }
                 .foregroundStyle(.white)
                 .frame(width: 44, height: 44)
-                .background(.ultraThinMaterial, in: Circle())
+                .moonControlGlass(in: Circle())
             }
             .accessibilityIdentifier("treasure-drop-count")
             Menu {
@@ -148,7 +148,7 @@ struct MoonTreasureMapView: View {
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 44, height: 44)
-                    .background(.ultraThinMaterial, in: Circle())
+                    .moonControlGlass(in: Circle())
             }
             .accessibilityIdentifier("treasure-interaction-mode")
         }.padding(.horizontal, 22).padding(.top, 8)
@@ -206,7 +206,7 @@ private struct TreasureDetail: View {
             Button(action: onClose) { Image(systemName: "xmark.circle.fill").font(.title3) }
         }
         .foregroundStyle(.white).padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+        .moonOverlayGlass(in: RoundedRectangle.moon(MoonTheme.Radius.medium))
     }
 }
 

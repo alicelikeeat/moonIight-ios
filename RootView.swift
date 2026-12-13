@@ -148,7 +148,7 @@ struct RootView: View {
                         }
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 13).padding(.vertical, 10)
-                        .background(.regularMaterial, in: Capsule())
+                        .moonOverlayGlass(in: Capsule())
                         .overlay(Capsule().strokeBorder(.white.opacity(0.35)))
                         .buttonStyle(.plain)
                         .accessibilityLabel("退出盲盒")
@@ -428,7 +428,7 @@ struct RootView: View {
                             Image(systemName: "arrow.up")
                                 .font(.system(size: 14, weight: .bold))
                                 .frame(width: 38, height: 38)
-                                .background(.regularMaterial, in: Circle())
+                                .moonControlGlass(in: Circle())
                                 .overlay(Circle().strokeBorder(MoonTheme.glassStroke))
                                 .shadow(color: .black.opacity(0.16), radius: 8, y: 3)
                         }
@@ -442,7 +442,7 @@ struct RootView: View {
                 .overlay(alignment: .bottom) {
                     if bottomRefreshing {
                         ProgressView().padding(10)
-                            .background(.regularMaterial, in: Circle())
+                            .moonOverlayGlass(in: Circle())
                             .padding(.bottom, 82)
                             .allowsHitTesting(false)
                     }
@@ -1613,7 +1613,7 @@ private struct DiscoverView: View {
                 }
             }
             .padding(.horizontal, 15).frame(height: 50)
-            .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+            .moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.medium))
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("横幅大小").font(.subheadline.weight(.medium))
@@ -1670,7 +1670,7 @@ private struct DiscoverTile: View {
                 LinearGradient(colors: gradient, startPoint: .topLeading, endPoint: .bottomTrailing)
                 Image(systemName: "play.fill")
                     .font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
-                    .frame(width: 38, height: 38).background(.ultraThinMaterial, in: Circle()).padding(12)
+                    .frame(width: 38, height: 38).moonMediaBadge(in: Circle()).padding(12)
             }
             .frame(height: compact ? 155 : 220)
             VStack(alignment: .leading, spacing: 5) {
@@ -2030,11 +2030,11 @@ private struct MediaEntryCard: View {
                     Text(model.mediaStore.enabledSources.first(where: { $0.id == entry.source })?.name ?? MediaSource.defaults.first(where: { $0.kind == entry.platform })?.name ?? entry.platform)
                         .font(.caption2.weight(.bold))
                         .padding(.horizontal, 9).padding(.vertical, 6)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        .moonMediaBadge(in: Capsule())
                         .padding(10)
                     Image(systemName: "play.fill")
                         .font(.system(size: 14, weight: .bold)).foregroundStyle(.white)
-                        .frame(width: 42, height: 42).background(.ultraThinMaterial, in: Circle())
+                        .frame(width: 42, height: 42).moonMediaBadge(in: Circle())
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
                         .padding(10)
                 }
@@ -2116,7 +2116,7 @@ private struct LocalVideoPoster: View {
                 LinearGradient(colors: [MoonTheme.accent.opacity(0.65), .indigo.opacity(0.36)], startPoint: .topLeading, endPoint: .bottomTrailing)
             }
             Image(systemName: "play.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
-                .frame(width: 44, height: 44).background(.ultraThinMaterial, in: Circle())
+                .frame(width: 44, height: 44).moonMediaBadge(in: Circle())
         }
         .task(id: url) {
             let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
@@ -2164,7 +2164,7 @@ struct MediaPlayerView: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark").font(.headline.weight(.bold))
                             .frame(width: 46, height: 46)
-                            .background(.ultraThinMaterial, in: Circle())
+                            .moonControlGlass(in: Circle())
                     }
                     .accessibilityLabel("退出播放")
                     .accessibilityIdentifier("player-close")
@@ -2717,7 +2717,7 @@ private struct MomentAttachmentPreview: View {
             if entry.kind == .image || !isPlaying {
                 Image(systemName: entry.kind == .image ? "photo" : "play.fill")
                     .font(.title3.weight(.bold)).foregroundStyle(.white)
-                    .frame(width: 42, height: 42).background(.ultraThinMaterial, in: Circle())
+                    .frame(width: 42, height: 42).moonMediaBadge(in: Circle())
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
                     .transition(.opacity)
             }
@@ -3278,7 +3278,7 @@ private struct LibraryView: View {
                     }
                     .padding(14)
                     .foregroundStyle(.primary)
-                    .background(.thinMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                    .moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                     .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(MoonTheme.glassStroke))
                 }
                 .buttonStyle(.plain)
@@ -3310,7 +3310,7 @@ private struct LibraryView: View {
                         .font(.subheadline.weight(.medium))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
-                        .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.small))
+                        .moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.small))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("library-filter-menu")
@@ -3376,7 +3376,7 @@ private struct LibraryView: View {
                                 Text("继续 \(timeLabel(progress.position))")
                                     .font(.caption2.weight(.semibold))
                                     .padding(.horizontal, 7).padding(.vertical, 4)
-                                    .background(.ultraThinMaterial, in: Capsule())
+                                    .moonMediaBadge(in: Capsule())
                                     .padding(7)
                             }
                         }
@@ -3410,7 +3410,7 @@ private struct LibraryView: View {
                     .font(.subheadline).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
-                    .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                    .moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.medium))
             } else {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                     ForEach(model.mediaStore.folders) { folder in
@@ -3453,7 +3453,7 @@ private struct LibraryView: View {
                             .frame(width: 142, height: 100, alignment: .leading)
                             .padding(12)
                             .foregroundStyle(.primary)
-                            .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                            .moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                             .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(MoonTheme.glassStroke))
                         }
                         .buttonStyle(.plain)
@@ -3663,11 +3663,11 @@ private struct GlobalAssistantSearchOverlay: View {
                             .onSubmit { if !cleanQuery.isEmpty { onChat(cleanQuery) } }
                         Button(action: onDismiss) {
                             Image(systemName: "xmark").font(.footnote.weight(.bold))
-                                .frame(width: 28, height: 28).background(.thinMaterial, in: Circle())
+                                .frame(width: 28, height: 28).moonControlGlass(in: Circle())
                         }
                     }
                     .padding(.horizontal, 14).padding(.vertical, 12)
-                    .background(.regularMaterial, in: Capsule())
+                    .moonOverlayGlass(in: Capsule())
                     .overlay(Capsule().strokeBorder(.white.opacity(0.34)))
 
                     if !cleanQuery.isEmpty {
@@ -3702,7 +3702,7 @@ private extension View {
         self.font(.subheadline.weight(.semibold))
             .padding(.horizontal, 14).padding(.vertical, 10)
             .foregroundStyle(.primary)
-            .background(.regularMaterial, in: Capsule())
+            .moonOverlayGlass(in: Capsule())
             .overlay(Capsule().strokeBorder(tint.opacity(0.36)))
             .shadow(color: tint.opacity(0.18), radius: 9, y: 4)
     }
@@ -3827,7 +3827,7 @@ private struct AssistantProviderPicker: View {
                 Image(systemName: "chevron.down").font(.caption2)
             }.font(.caption.weight(.semibold))
                 .padding(.horizontal, 10).frame(minHeight: 36)
-                .background(.thinMaterial, in: Capsule())
+                .moonControlGlass(in: Capsule())
         }
         .accessibilityLabel("选择智能体")
         .accessibilityIdentifier("assistant-provider")
@@ -3922,7 +3922,7 @@ private struct AssistantDock: View {
                 .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .accessibilityLabel("发送给 " + provider.title)
             }
-            .padding(8).background(.regularMaterial, in: Capsule())
+            .padding(8).moonOverlayGlass(in: Capsule())
             .overlay(Capsule().strokeBorder(.white.opacity(0.28)))
             .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
         }
@@ -4053,7 +4053,7 @@ private struct AssistantChatView: View {
                             ForEach(messages) { message in
                                 HStack {
                                     if message.role == .assistant {
-                                        Text(message.text).padding(12).background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                                        Text(message.text).padding(12).moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                                         Spacer(minLength: 42)
                                     } else {
                                         Spacer(minLength: 42)
@@ -4075,14 +4075,14 @@ private struct AssistantChatView: View {
                 Menu {
                     Toggle("深入思考", isOn: $deepThinking)
                     Button("清除本次对话", role: .destructive) { messages.removeAll() }
-                } label: { Image(systemName: "plus").frame(width: 38, height: 38).background(.thinMaterial, in: Circle()) }
+                } label: { Image(systemName: "plus").frame(width: 38, height: 38).moonControlGlass(in: Circle()) }
                 TextField("询问 \(provider.title)", text: $draft, axis: .vertical)
                     .lineLimit(1...5).submitLabel(.send).onSubmit { Task { await send() } }
                 Button { Task { await send() } } label: {
                     Image(systemName: "arrow.up").foregroundStyle(.white).frame(width: 38, height: 38).background(MoonTheme.accent, in: Circle())
                 }.disabled(sending || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
-            .padding(10).background(.regularMaterial, in: Capsule()).padding()
+            .padding(10).moonOverlayGlass(in: Capsule()).padding()
         }
         .navigationTitle(provider.title)
         .navigationBarTitleDisplayMode(.inline)
@@ -4214,7 +4214,7 @@ private struct EmptyPanel: View {
             Text(detail).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 34).padding(.horizontal, 18)
-        .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.large))
+        .moonContentSurface(in: RoundedRectangle.moon(MoonTheme.Radius.large))
     }
 }
 
