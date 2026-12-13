@@ -118,10 +118,10 @@ struct CharacterSheetCard: View {
     private func panelView(_ panel: SheetPanel) -> some View {
         VStack(spacing: 4) {
             ZStack {
-                RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.06))
+                RoundedRectangle.moon(MoonStyle.Radius.xSmall).fill(Color.primary.opacity(0.06))
                 if let image = thumbs[panel.id] { Image(uiImage: image).resizable().scaledToFit() }
             }
-            .frame(width: 70, height: 120).clipShape(RoundedRectangle(cornerRadius: 10))
+            .frame(width: 70, height: 120).clipShape(RoundedRectangle.moon(MoonStyle.Radius.xSmall))
             .opacity(panel.view == nil ? 0.45 : 1)
             Menu {
                 ForEach(PhotoView.allCases) { v in Button(v.title) { set(panel, v) } }

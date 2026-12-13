@@ -334,7 +334,7 @@ struct MoonLiquidRowBackground: View {
     var body: some View {
         let tuning = look.tuning
         ZStack(alignment: .top) {
-            if reduceTransparency { Color(uiColor: .secondarySystemGroupedBackground) }
+            if reduceTransparency { MoonStyle.cardBackground }
             else {
                 // Rows sit one step clearer than cards.
                 Rectangle().fill(MoonGlassTuning(clarity: min(1, tuning.clarity + 0.3), tintHex: tuning.tintHex, strength: tuning.strength).material)

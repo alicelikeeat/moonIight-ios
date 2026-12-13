@@ -780,11 +780,11 @@ struct Glass3DScreen: View {
         Button(action: action) {
             VStack(spacing: 4) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Color.primary.opacity(0.06))
+                    RoundedRectangle.moon(MoonStyle.Radius.small).fill(Color.primary.opacity(0.06))
                     preview()
                 }
                 .frame(width: 58, height: 58)
-                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 2.5))
+                .overlay(RoundedRectangle.moon(MoonStyle.Radius.small).strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 2.5))
                 .overlay(alignment: .topTrailing) {
                     if let badge {
                         Text(badge).font(.system(size: 9, weight: .bold)).foregroundStyle(.white).padding(.horizontal, 5).padding(.vertical, 1)
@@ -835,7 +835,7 @@ struct Glass3DScreen: View {
                 Image(systemName: symbol).font(.system(size: 16, weight: .semibold))
                     .frame(width: 42, height: 32)
                     .foregroundStyle(on ? Color.white : Color.primary)
-                    .background(on ? AnyShapeStyle(Color.accentColor.gradient) : AnyShapeStyle(Color.primary.opacity(0.06)), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+                    .background(on ? AnyShapeStyle(Color.accentColor.gradient) : AnyShapeStyle(Color.primary.opacity(0.06)), in: RoundedRectangle.moon(MoonStyle.Radius.small))
                 Text(title).font(.system(size: 10, weight: on ? .semibold : .regular)).foregroundStyle(on ? Color.accentColor : Color.secondary).lineLimit(1).fixedSize()
             }
             .frame(minWidth: 50).contentShape(Rectangle())
@@ -1058,7 +1058,7 @@ struct Glass3DPanel: View {
         HStack(spacing: 10) {
             Image(systemName: blocks.count > 1 ? "square.stack.3d.up.fill" : controller.tool == .track && blocks.isEmpty ? "point.topleft.down.to.point.bottomright.curvepath" : "cube.transparent.fill")
                 .font(.system(size: 15, weight: .semibold)).foregroundStyle(.white)
-                .frame(width: 34, height: 34).background(Color.accentColor.gradient, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .frame(width: 34, height: 34).background(Color.accentColor.gradient, in: RoundedRectangle.moon(MoonStyle.Radius.xSmall))
             VStack(alignment: .leading, spacing: 1) {
                 Text(title(blocks)).font(.subheadline.weight(.semibold)).lineLimit(1)
                 if let first = blocks.first {
@@ -1230,7 +1230,7 @@ struct Glass3DPanel: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle.moon(MoonStyle.Radius.medium))
     }
 
     private func toggleChip(_ title: String, _ symbol: String, on: Bool, set: @escaping (Bool) -> Void) -> some View {

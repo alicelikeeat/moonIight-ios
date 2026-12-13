@@ -197,7 +197,7 @@ struct BackgroundSettingsView: View {
         return (asset.isVideo ? "视频 · 静音循环" : "图片") + (inherited ? " · 跟随通用" : " · 单独设置")
     }
     private func buttonThumbnail(_ asset: BackgroundAsset) -> some View {
-        BackgroundAssetThumbnail(asset: asset).frame(width: 48, height: 48).clipShape(RoundedRectangle(cornerRadius: 12))
+        BackgroundAssetThumbnail(asset: asset).frame(width: 48, height: 48).clipShape(RoundedRectangle.moon(MoonStyle.Radius.small))
     }
     private var blindModeBinding: Binding<Bool> {
         Binding(get: { blindMode }, set: { blindMode = $0 })
@@ -260,7 +260,7 @@ struct BackgroundEditorView: View {
                             Text("这里是文字与背景的预览").font(.subheadline)
                             Spacer()
                             if target.rawValue.hasPrefix("page.") {
-                                RoundedRectangle(cornerRadius: 16).fill(.regularMaterial).frame(height: 46)
+                                RoundedRectangle.moon(MoonStyle.Radius.medium).fill(.regularMaterial).frame(height: 46)
                             }
                         }.foregroundStyle(.primary).padding(20)
                     }
@@ -310,11 +310,11 @@ struct BackgroundEditorView: View {
                                     store.use(asset, for: target); draft = store.resolved(target)
                                 } label: {
                                     BackgroundAssetThumbnail(asset: asset).frame(width: 76, height: 76)
-                                        .clipShape(RoundedRectangle(cornerRadius: 14))
-                                        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(draft?.assetID == asset.id ? Color.accentColor : .clear, lineWidth: 3))
+                                        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.medium))
+                                        .overlay(RoundedRectangle.moon(MoonStyle.Radius.medium).strokeBorder(draft?.assetID == asset.id ? Color.accentColor : .clear, lineWidth: 3))
                                 }
                     .buttonStyle(.moonJelly)
-                    .contentShape(RoundedRectangle(cornerRadius: 14))
+                    .contentShape(RoundedRectangle.moon(MoonStyle.Radius.medium))
                     .frame(minWidth: 76, minHeight: 76)
                     .accessibilityLabel(asset.isVideo ? "使用这个视频背景" : "使用这个图片背景")
                             }

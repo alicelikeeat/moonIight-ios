@@ -25,7 +25,7 @@ struct CharacterPreview: View {
             }
         }
         .frame(height: height)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
         .padding(.horizontal, 12).padding(.top, 8)
         .gesture(DragGesture(minimumDistance: 1).onChanged { value in
             let start = dragStart ?? scene.yaw

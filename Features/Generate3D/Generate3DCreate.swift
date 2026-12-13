@@ -291,12 +291,12 @@ struct MultiViewCard: View {
         PhotosPicker(selection: Binding<PhotosPickerItem?>(get: { nil }, set: { if let item = $0 { load(item, into: view) } }), matching: .images) {
             VStack(spacing: 4) {
                 ZStack {
-                    RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.06))
+                    RoundedRectangle.moon(MoonStyle.Radius.small).fill(Color.primary.opacity(0.06))
                     if let image = thumbs[view] { Image(uiImage: image).resizable().scaledToFill() }
                     else if loading.contains(view) { ProgressView() }
                     else { Image(systemName: view == .front ? "person.fill" : "plus").foregroundStyle(.secondary) }
                 }
-                .frame(height: 80).clipShape(RoundedRectangle(cornerRadius: 12))
+                .frame(height: 80).clipShape(RoundedRectangle.moon(MoonStyle.Radius.small))
                 Text(view.title + (view == .front ? L10n.t("（必需）", " (needed)") : "")).font(.caption2.weight(.semibold))
                 Text(view.hint).font(.system(size: 9)).foregroundStyle(.secondary).lineLimit(2).multilineTextAlignment(.center)
             }

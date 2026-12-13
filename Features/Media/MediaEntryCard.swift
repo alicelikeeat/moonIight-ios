@@ -48,11 +48,11 @@ struct MediaEntryCard: View {
                 }.padding(12)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(uiColor: .secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(isSelected ? MoonStyle.accent : .white.opacity(0.55), lineWidth: isSelected ? 2 : 1))
+        .background(MoonStyle.cardBackground)
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
+        .overlay(RoundedRectangle.moon(MoonStyle.Radius.large).strokeBorder(isSelected ? MoonStyle.accent : .white.opacity(0.55), lineWidth: isSelected ? 2 : 1))
         .shadow(color: .black.opacity(0.055), radius: 10, y: 4)
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentShape(RoundedRectangle.moon(MoonStyle.Radius.large))
         .background { MediaCardHitAnchor(entryID: entry.id, active: feedActive).allowsHitTesting(false).accessibilityHidden(true) }
         .modifier(NativeMediaCardInteractions(
             holdEnabled: model.cardLongPressEnabled,

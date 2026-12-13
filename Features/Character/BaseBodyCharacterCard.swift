@@ -60,7 +60,7 @@ struct BaseBodyCharacterCard: View {
                                 Text(entry.name).font(.caption2).lineLimit(1)
                             }
                             .frame(width: 70, height: 58)
-                            .background(RoundedRectangle(cornerRadius: 12).fill(entry.id == baseID ? Color.accentColor.opacity(0.25) : Color.primary.opacity(0.06)))
+                            .background(RoundedRectangle.moon(MoonStyle.Radius.small).fill(entry.id == baseID ? Color.accentColor.opacity(0.25) : Color.primary.opacity(0.06)))
                         }
                         .buttonStyle(.plain)
                         .accessibilityIdentifier("bb-base-" + entry.id)
@@ -159,7 +159,7 @@ struct BaseBodyCharacterCard: View {
             }
         }
         .padding(10)
-        .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.05)))
+        .background(RoundedRectangle.moon(MoonStyle.Radius.small).fill(Color.primary.opacity(0.05)))
         .accessibilityIdentifier("bb-check")
     }
 
@@ -346,7 +346,7 @@ struct ConceptCompletionSheet: View {
     private func tile(_ image: Image, title: String, badge: String) -> some View {
         VStack(spacing: 4) {
             image.resizable().scaledToFit().frame(height: 200).frame(maxWidth: .infinity)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Color.primary.opacity(0.05)))
+                .background(RoundedRectangle.moon(MoonStyle.Radius.xSmall).fill(Color.primary.opacity(0.05)))
             HStack(spacing: 4) {
                 Text(title).font(.caption.weight(.semibold))
                 Text(badge).font(.caption2).padding(.horizontal, 6).padding(.vertical, 2).background(Capsule().fill(Color.accentColor.opacity(0.18)))

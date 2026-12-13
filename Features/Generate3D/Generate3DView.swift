@@ -161,7 +161,7 @@ struct Generate3DScreen: View {
             VStack(spacing: 8) {
                 Image(systemName: symbol).font(.system(size: 20, weight: .semibold)).foregroundStyle(.white)
                     .frame(width: 46, height: 46)
-                    .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                    .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle.moon(MoonStyle.Radius.small))
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
             }
             .frame(maxWidth: .infinity).padding(.vertical, 14)
@@ -495,7 +495,7 @@ struct Generated3DDetailView: View {
     /// No 3D rendering while the app is not in front (keeps the phone cool).
     @ViewBuilder private var preview: some View {
         if scenePhase == .active && !workbench { livePreview } else {
-            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.black).frame(height: 340)
+            RoundedRectangle.moon(MoonStyle.Radius.large).fill(Color.black).frame(height: 340)
         }
     }
 
@@ -509,7 +509,7 @@ struct Generated3DDetailView: View {
             }
         }
         .frame(height: 340)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
         .overlay {
             if counts == nil && loadError == nil { ProgressView() }
             if let loadError { Label(loadError, systemImage: "exclamationmark.triangle").font(.subheadline).padding().moonGlassCard(radius: 12) }

@@ -116,7 +116,7 @@ struct AutoRigView: View {
                 }
             }
             .frame(height: 300)
-            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
             .padding(.horizontal, 16)
             .overlay(alignment: .topTrailing) {
                 Toggle(L10n.t("骨骼透视", "X-ray"), isOn: $scene.showSkeleton).toggleStyle(.button).font(.caption).padding(22)
@@ -142,7 +142,7 @@ struct AutoRigView: View {
             .onChange(of: rig.mesh) { _, _ in Task { await refreshScene() } }
             .accessibilityLabel(L10n.t("骨骼预览：拖动旋转，双指缩放", "Rig preview: drag to turn, pinch to zoom"))
         } else {
-            RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.black).frame(height: 300).padding(.horizontal, 16)
+            RoundedRectangle.moon(MoonStyle.Radius.large).fill(Color.black).frame(height: 300).padding(.horizontal, 16)
         }
     }
 
@@ -350,7 +350,7 @@ struct AutoRigView: View {
                     .font(.caption)
                 if let heatmap {
                     Image(uiImage: heatmap).resizable().scaledToFit().frame(maxWidth: .infinity).frame(height: 240)
-                        .background(Color.black, in: RoundedRectangle(cornerRadius: 14))
+                        .background(Color.black, in: RoundedRectangle.moon(MoonStyle.Radius.medium))
                 }
                 HStack { Image(systemName: "rotate.3d").font(.caption); Slider(value: $heatYaw, in: -3.14...3.14, onEditingChanged: { editing in if !editing { renderHeatmap() } }) }
                 HStack(spacing: 8) {
@@ -463,7 +463,7 @@ struct AutoRigView: View {
                 Spacer()
                 Image(systemName: playing ? "stop.fill" : "play.fill").font(.caption)
             }
-            .padding(10).background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+            .padding(10).background(Color.primary.opacity(0.05), in: RoundedRectangle.moon(MoonStyle.Radius.small))
         }
         .buttonStyle(.moonJelly).accessibilityIdentifier("autorig-test-" + result.id)
     }

@@ -137,7 +137,7 @@ struct LandlordGameView: View {
                 }
             }
         }.padding(.horizontal, 12).clipped()
-        .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: store.game.history.count)
+        .animation(reduceMotion ? nil : MoonStyle.Motion.standard, value: store.game.history.count)
     }
     private func pileGroup(_ group: LandlordPlay, level: Int, layers: Int, top: Bool, size: CGSize, viewport: CGRect) -> some View {
         let cardWidth: CGFloat = 62
@@ -186,10 +186,10 @@ struct LandlordGameView: View {
     /// the type checker inside the ForEach).
     private func handCard(_ card: LandlordCard, index: Int, viewport: CGRect) -> some View {
         face(card, role: .hand, z: index, viewport: viewport, width: 66, height: 96)
-            .overlay { if store.selection.contains(card.id) { RoundedRectangle(cornerRadius: 10).stroke(Color.accentColor, lineWidth: 3) } }
+            .overlay { if store.selection.contains(card.id) { RoundedRectangle.moon(MoonStyle.Radius.xSmall).stroke(Color.accentColor, lineWidth: 3) } }
             .matchedGeometryEffect(id: card.id, in: movement, isSource: true)
             .offset(y: store.selection.contains(card.id) ? -9 : 0)
-            .contentShape(RoundedRectangle(cornerRadius: 10))
+            .contentShape(RoundedRectangle.moon(MoonStyle.Radius.xSmall))
             .modifier(NativeMediaCardInteractions(holdEnabled: true,
                 onTap: { store.choose(card.id) }, onHold: { focus = card }))
             .accessibilityAddTraits(.isButton)
@@ -328,7 +328,7 @@ private struct LandlordCardFace: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             MoonGlassBackdrop(radius: 10)
-            if let feed { LandlordCardFrame(feed: feed).clipShape(RoundedRectangle(cornerRadius: 10)) }
+            if let feed { LandlordCardFrame(feed: feed).clipShape(RoundedRectangle.moon(MoonStyle.Radius.xSmall)) }
             VStack(alignment: .leading, spacing: 0) { Text(card.rankText).font(.system(size: card.rank >= 16 ? 13 : 19, weight: .bold)); Text(card.suitText).font(.headline) }
                 .foregroundStyle(card.isRed ? Color.red : Color.primary)
                 .padding(4).background(Color(uiColor: .systemBackground).opacity(0.95), in: RoundedRectangle(cornerRadius: 6)).padding(3)

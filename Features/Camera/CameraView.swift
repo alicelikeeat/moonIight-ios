@@ -20,7 +20,7 @@ struct CameraView: View {
                 PageHeader(title: "拍摄", subtitle: "捕捉此刻", symbol: "camera")
                 if let capturedImage {
                     Image(uiImage: capturedImage).resizable().scaledToFit()
-                        .clipShape(RoundedRectangle(cornerRadius: 24))
+                        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge))
                         .frame(maxHeight: 420)
                     Button {
                         if let data = capturedImage.jpegData(compressionQuality: 0.92) {

@@ -29,7 +29,7 @@ struct MoonGlassButtonStyle: ButtonStyle {
             .contentShape(Rectangle())
             .background { if !inGlass { GlassCapsule(prominent: prominent).allowsHitTesting(false).accessibilityHidden(true) } }
             .scaleEffect(configuration.isPressed && !reducedMotion ? 0.95 : 1)
-            .animation(reducedMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(reducedMotion ? nil : MoonStyle.Motion.press, value: configuration.isPressed)
     }
 }
 
@@ -456,7 +456,7 @@ struct ProfileBackgroundMedia: View {
     var paused = false
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.indigo.opacity(0.7), Color(red: 0.48, green: 0.45, blue: 0.30)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [.indigo.opacity(0.7), MoonStyle.accent], startPoint: .topLeading, endPoint: .bottomTrailing)
             if let config = store.resolved(target) { BackgroundMediaLayer(configuration: config, paused: paused) }
             else if target == .avatar { Image(systemName: "person.fill").resizable().scaledToFit().foregroundStyle(.white.opacity(0.9)).padding(14) }
         }

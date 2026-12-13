@@ -108,7 +108,7 @@ struct MediaPlayerView: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { withAnimation(.easeInOut(duration: 0.18)) { controlsVisible.toggle() } }
+        .onTapGesture { withAnimation(MoonStyle.Motion.quick) { controlsVisible.toggle() } }
         .preferredColorScheme(.dark)
         .task(id: entry.id) {
             if entry.kind == .video, let url = entry.remoteURL {
@@ -138,7 +138,7 @@ struct MediaPlayerView: View {
             // shipped player still enters its normal immersive auto-hide mode.
             guard !ProcessInfo.processInfo.arguments.contains("--scroll-ui-tests") else { return }
             try? await Task.sleep(nanoseconds: 2_600_000_000)
-            if !Task.isCancelled { withAnimation(.easeOut(duration: 0.2)) { controlsVisible = false } }
+            if !Task.isCancelled { withAnimation(MoonStyle.Motion.quick) { controlsVisible = false } }
         }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { note in
             guard let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }

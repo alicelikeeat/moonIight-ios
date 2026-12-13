@@ -340,7 +340,7 @@ struct WorldDirectorSheet: View {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .top, spacing: 12) {
                         if let image = previews[c.id] {
-                            Image(uiImage: image).resizable().interpolation(.none).frame(width: 112, height: 112).clipShape(RoundedRectangle(cornerRadius: 10))
+                            Image(uiImage: image).resizable().interpolation(.none).frame(width: 112, height: 112).clipShape(RoundedRectangle.moon(MoonStyle.Radius.xSmall))
                                 .accessibilityLabel(L10n.t("方案 \(index + 1) 俯视预览", "Candidate \(index + 1) map preview"))
                         }
                         VStack(alignment: .leading, spacing: 3) {

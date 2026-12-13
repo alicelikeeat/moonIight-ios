@@ -122,7 +122,7 @@ struct MoonGlassSettingsView: View {
             .padding(18)
         }
         .frame(height: 210)
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("glass-look-preview")
     }

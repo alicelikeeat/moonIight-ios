@@ -27,7 +27,7 @@ struct Glass3DCharacterEditor: View {
                                     Button { create(character.id, poses: character.poses) } label: {
                                         VStack(spacing: 6) {
                                             ZStack {
-                                                RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.accentColor.opacity(0.1))
+                                                RoundedRectangle.moon(MoonStyle.Radius.medium).fill(Color.accentColor.opacity(0.1))
                                                 if let idle = character.poses["walk"] ?? character.poses["idle"] {
                                                     Glass3DMediaThumbnail(url: Glass3DStarterPack.url(idle), kind: Glass3DStarterPack.kind(idle), side: 64, corner: 12)
                                                 }

@@ -99,7 +99,7 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Button(selectionMode ? "取消" : "选择") {
-                    withAnimation(.easeInOut(duration: 0.2)) {
+                    withAnimation(MoonStyle.Motion.quick) {
                         selectionMode.toggle()
                         selectedIDs.removeAll()
                     }
@@ -174,7 +174,7 @@ struct LibraryView: View {
                     }
                     HStack {
                         Button(filter == "收藏" && selectedFolderID == nil ? "取消收藏" : "收藏") {
-                            withAnimation(.easeOut(duration: 0.2)) {
+                            withAnimation(MoonStyle.Motion.quick) {
                                 for entry in visibleItems where selectedIDs.contains(entry.id) {
                                     let shouldRemove = filter == "收藏" && selectedFolderID == nil
                                     if entry.isFavorite == shouldRemove { model.mediaStore.toggleFavorite(entry) }
@@ -190,7 +190,7 @@ struct LibraryView: View {
                         .disabled(!canDownloadSelection)
                         Spacer()
                         Button("删除", role: .destructive) {
-                            withAnimation(.easeOut(duration: 0.25)) {
+                            withAnimation(MoonStyle.Motion.standard) {
                                 for entry in visibleItems where selectedIDs.contains(entry.id) { model.mediaStore.delete(entry) }
                                 selectedIDs.removeAll()
                             }
@@ -201,7 +201,7 @@ struct LibraryView: View {
             }
             if visibleItems.isEmpty {
                 if let selectedImage {
-                    selectedImage.resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 20))
+                    selectedImage.resizable().scaledToFit().clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
                 } else {
                     EmptyPanel(title: selectedFolder != nil ? "文件夹还是空的" : filter == "下载" ? "还没有下载内容" : "媒体会显示在这里", detail: selectedFolder != nil ? "返回全部内容，选择条目后移入此文件夹。" : "导入照片或视频，或从首页随机添加内容。", symbol: "photo.on.rectangle.angled")
                 }
@@ -231,7 +231,7 @@ struct LibraryView: View {
         }
         .padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 24)
         .padding(.bottom, 72)
-        .animation(.easeOut(duration: 0.22), value: visibleItems.map(\.id))
+        .animation(MoonStyle.Motion.quick, value: visibleItems.map(\.id))
     }
 
     private func timeLabel(_ seconds: Double) -> String {
@@ -298,7 +298,7 @@ struct LibraryView: View {
                             .padding(12)
                             .foregroundStyle(.primary)
                             .moonGlassCard(radius: 20)
-                            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(.white.opacity(0.32)))
+                            .overlay(RoundedRectangle.moon(MoonStyle.Radius.large).strokeBorder(.white.opacity(0.32)))
                         }
                         .buttonStyle(.moonJelly)
                         .disabled(count == 0)
@@ -337,8 +337,8 @@ struct LibraryView: View {
             .foregroundStyle(.white).padding(12)
         }
         .frame(height: 118)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(selectedFolderID == folder.id ? MoonStyle.accent : .white.opacity(0.3), lineWidth: selectedFolderID == folder.id ? 2 : 0.7))
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
+        .overlay(RoundedRectangle.moon(MoonStyle.Radius.large).strokeBorder(selectedFolderID == folder.id ? MoonStyle.accent : .white.opacity(0.3), lineWidth: selectedFolderID == folder.id ? 2 : 0.7))
         .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
         .accessibilityLabel("\(folder.name)，\(model.mediaStore.items(in: folder).count) 项")
     }

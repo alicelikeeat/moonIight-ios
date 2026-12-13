@@ -101,7 +101,7 @@ struct RootView: View {
                 Group {
                     if blindExitVisible {
                         Button("退出盲盒") {
-                            withAnimation(.easeOut(duration: 0.22)) {
+                            withAnimation(MoonStyle.Motion.quick) {
                                 blindMode = false
                                 blindExitVisible = false
                             }
@@ -118,7 +118,7 @@ struct RootView: View {
                         Color.clear.frame(width: 86, height: 86)
                             .contentShape(Rectangle())
                             .onTapGesture(count: 3) {
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) { blindExitVisible = true }
+                                withAnimation(MoonStyle.Motion.spring) { blindExitVisible = true }
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                             }
                             .accessibilityLabel("显示退出盲盒")
@@ -193,7 +193,7 @@ struct RootView: View {
                     .transition(.opacity)
                 }
             }
-            .animation(.spring(response: 0.28, dampingFraction: 0.76), value: model.activeLongPressMenu != nil)
+            .animation(MoonStyle.Motion.spring, value: model.activeLongPressMenu != nil)
         }
         .universalLongPress(target: .page(for: model.selectedTab))
         .overlay(alignment: .bottom) {
@@ -205,7 +205,7 @@ struct RootView: View {
                 .opacity(navigationVisible && !blindMode && model.selectedTab != .sandbox ? 1 : 0)
                 .offset(y: navigationVisible ? 0 : 28)
                 .allowsHitTesting(navigationVisible && !blindMode && model.selectedTab != .sandbox)
-                .animation(.easeOut(duration: 0.28), value: navigationVisible)
+                .animation(MoonStyle.Motion.standard, value: navigationVisible)
         }
         // The visible circles are deliberately decorative so their glass can
         // stay lightweight. This final transparent layer owns the real hit
@@ -214,7 +214,7 @@ struct RootView: View {
             priorityNavigationLayer.zIndex(1_000)
                 .opacity(navigationVisible && !blindMode && model.selectedTab != .sandbox ? 1 : 0)
                 .allowsHitTesting(navigationVisible && !blindMode && model.selectedTab != .sandbox)
-                .animation(.easeOut(duration: 0.28), value: navigationVisible)
+                .animation(MoonStyle.Motion.standard, value: navigationVisible)
         }
         // Observe taps without covering the feed with an invisible hit target.
         .background {
@@ -416,7 +416,7 @@ struct RootView: View {
                 .overlay(alignment: .bottomTrailing) {
                     if bottomFeedTab == tab && !bottomRefreshing {
                         Button {
-                            withAnimation(.easeOut(duration: 0.28)) {
+                            withAnimation(MoonStyle.Motion.standard) {
                                 proxy.scrollTo("feed-top-\(tab.rawValue)", anchor: .top)
                                 bottomFeedTab = nil
                             }
@@ -499,7 +499,7 @@ struct RootView: View {
                             .scaleEffect(model.selectedTab.barTab == tab ? 1.10 : 1)
                             .rotationEffect(.degrees(model.selectedTab.barTab == tab ? 3 : 0))
                             .opacity(blindMode ? 0.01 : 1)
-                            .animation(.spring(response: 0.28, dampingFraction: 0.62), value: model.selectedTab)
+                            .animation(MoonStyle.Motion.bouncy, value: model.selectedTab)
                             .frame(width: diameter, height: diameter)
                             .background {
                                 // v1.82: a drop of tinted light under the chosen tab; it
@@ -594,7 +594,7 @@ struct RootView: View {
                     refreshable(.discover) {
                         DiscoverView(query: $discoveryQuery, onSelect: { activePlayer = $0 }, onSources: {
                             model.activeLongPressMenu = nil
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.88)) { discoverySourcesPresented = true }
+                            withAnimation(MoonStyle.Motion.spring) { discoverySourcesPresented = true }
                         })
                     }
                     .overlay {
@@ -626,7 +626,7 @@ struct RootView: View {
     private func homeSegment(_ title: String, tab: AppTab, identifier: String) -> some View {
         Button {
             UISelectionFeedbackGenerator().selectionChanged()
-            withAnimation(.easeOut(duration: 0.16)) { model.selectedTab = tab }
+            withAnimation(MoonStyle.Motion.quick) { model.selectedTab = tab }
         } label: {
             Text(title).font(.subheadline.weight(model.selectedTab == tab ? .semibold : .regular))
                 .frame(width: 72, height: 32)
@@ -649,22 +649,22 @@ struct RootView: View {
     private func leaveSandbox(to tab: AppTab) {
         if tab == .camera {
             let back = WorldHost.shared.returnTab == .sandbox ? .home : WorldHost.shared.returnTab
-            withAnimation(.easeOut(duration: 0.16)) { model.selectedTab = back }
+            withAnimation(MoonStyle.Motion.quick) { model.selectedTab = back }
             openCamera(video: false)
         } else {
-            withAnimation(.easeOut(duration: 0.16)) { model.selectedTab = tab == .sandbox ? .home : tab }
+            withAnimation(MoonStyle.Motion.quick) { model.selectedTab = tab == .sandbox ? .home : tab }
         }
     }
 
     private func selectTab(_ tab: AppTab) {
         revealNavigation()
         if tab == .camera { openCamera(video: false) }
-        else { withAnimation(.easeOut(duration: 0.16)) { model.selectedTab = tab } }
+        else { withAnimation(MoonStyle.Motion.quick) { model.selectedTab = tab } }
     }
 
     private func revealNavigation() {
         navigationHideTask?.cancel()
-        withAnimation(.easeOut(duration: 0.2)) { navigationVisible = true }
+        withAnimation(MoonStyle.Motion.quick) { navigationVisible = true }
         scheduleNavigationHide()
     }
 
@@ -678,7 +678,7 @@ struct RootView: View {
         navigationHideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(navigationHideDelay * 1_000_000_000))
             guard !Task.isCancelled else { return }
-            withAnimation(.easeInOut(duration: 0.34)) { navigationVisible = false }
+            withAnimation(MoonStyle.Motion.standard) { navigationVisible = false }
         }
     }
 

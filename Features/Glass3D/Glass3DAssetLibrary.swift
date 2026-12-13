@@ -211,10 +211,10 @@ struct Glass3DOnlineAssetsView: View {
                             else { ProgressView() }
                         }
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    .clipShape(RoundedRectangle.moon(MoonStyle.Radius.medium))
                     .overlay {
                         if busy || done {
-                            RoundedRectangle(cornerRadius: 14, style: .continuous).fill(.black.opacity(0.35))
+                            RoundedRectangle.moon(MoonStyle.Radius.medium).fill(.black.opacity(0.35))
                             if busy { ProgressView().tint(.white) } else { Image(systemName: "checkmark.circle.fill").font(.title).foregroundStyle(.white) }
                         }
                     }

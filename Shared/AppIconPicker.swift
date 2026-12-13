@@ -50,11 +50,11 @@ struct AppIconPicker: View {
             VStack(spacing: 8) {
                 Image(choice.preview).resizable().scaledToFit()
                     .frame(width: 78, height: 78)
-                    .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(0.4), lineWidth: 0.8))
+                    .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
+                    .overlay(RoundedRectangle.moon(MoonStyle.Radius.large).strokeBorder(Color.white.opacity(0.4), lineWidth: 0.8))
                     .background {
                         if chosen {
-                            RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 3)
+                            RoundedRectangle.moon(MoonStyle.Radius.xLarge).strokeBorder(Color.accentColor, lineWidth: 3)
                                 .padding(-6).matchedGeometryEffect(id: "icon", in: selection)
                         }
                     }

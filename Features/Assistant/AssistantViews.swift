@@ -285,7 +285,7 @@ struct AssistantChatView: View {
                                         Spacer(minLength: 42)
                                     } else {
                                         Spacer(minLength: 42)
-                                        Text(message.text).foregroundStyle(.white).padding(12).background(MoonStyle.accent, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                        Text(message.text).foregroundStyle(.white).padding(12).background(MoonStyle.accent, in: RoundedRectangle.moon(MoonStyle.Radius.large))
                                     }
                                 }.id(message.id)
                             }

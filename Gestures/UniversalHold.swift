@@ -404,7 +404,7 @@ struct LongPressRingOverlay: View {
                                 .opacity(style == .bubble && !ringAppeared ? 0.55 : 1)
                                 .position(x: center.x + (style == .bubble && !ringAppeared ? bubbleOrigin.x : offset.x),
                                           y: center.y + (style == .bubble && !ringAppeared ? bubbleOrigin.y : offset.y))
-                                .animation(.spring(response: 0.42, dampingFraction: 0.7).delay(Double(index) * 0.055), value: ringAppeared)
+                                .animation(MoonStyle.Motion.bouncy.delay(Double(index) * 0.055), value: ringAppeared)
                         }
                         Image(systemName: "ellipsis")
                                 .font(.system(size: 21, weight: .bold))
@@ -417,7 +417,7 @@ struct LongPressRingOverlay: View {
                                 }
                         .position(center)
                         .scaleEffect(style == .bubble && !ringAppeared ? 0.84 : 1)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.68), value: ringAppeared)
+                        .animation(MoonStyle.Motion.bouncy, value: ringAppeared)
                     }
                 }
                 .scaleEffect(style == .bubble ? 1 : ringAppeared ? 1 : 0.72,
@@ -430,7 +430,7 @@ struct LongPressRingOverlay: View {
                 .animation(.interactiveSpring(response: 0.16, dampingFraction: 0.78), value: menu.location)
             }
             .onAppear {
-                withAnimation(.spring(response: 0.34, dampingFraction: 0.68)) { ringAppeared = true }
+                withAnimation(MoonStyle.Motion.bouncy) { ringAppeared = true }
             }
             .onChange(of: menu.fingerDown) { fingerDown in
                 guard !fingerDown, selectionMode == .drag,
