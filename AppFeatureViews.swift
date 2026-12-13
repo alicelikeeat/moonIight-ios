@@ -455,7 +455,7 @@ private struct ReelPage: View {
                 .transition(.opacity)
             }
         }.buttonStyle(MoonGlassButtonStyle())
-        .animation(.easeOut(duration: 0.18), value: showsChrome)
+        .animation(MoonTheme.Motion.quick, value: showsChrome)
         .onChange(of: active) { _ in updatePlayer() }.onChange(of: muted) { value in player?.isMuted = value }
         .onChange(of: scenePhase) { _ in updatePlayer() }.onDisappear { player?.pause(); player = nil }
         .task(id: "\(active)-\(paused)-\(autoAdvance)-\(photoSeconds)-\(scenePhase)") {
