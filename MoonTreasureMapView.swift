@@ -49,8 +49,8 @@ struct MoonTreasureMapView: View {
                 .allowsHitTesting(controlsVisible)
 
                 SpriteView(scene: scene, options: [.allowsTransparency])
-                    .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 30).strokeBorder(.white.opacity(0.22), lineWidth: 1))
+                    .clipShape(RoundedRectangle.moon(MoonTheme.Radius.extraLarge))
+                    .overlay(RoundedRectangle.moon(MoonTheme.Radius.extraLarge).strokeBorder(.white.opacity(0.22), lineWidth: 1))
                     .padding(.horizontal, 14)
                     .accessibilityIdentifier("moon-treasure-map")
                     .onAppear { configureScene(); scene.startMotion() }
@@ -61,7 +61,7 @@ struct MoonTreasureMapView: View {
                     .onChange(of: model.mediaStore.items.map(\.id)) { _ in configureScene() }
                     .overlay(alignment: .topTrailing) {
                         if !controlsVisible {
-                            Button { withAnimation(.easeOut(duration: 0.2)) { controlsVisible = true } } label: {
+                            Button { withAnimation(MoonTheme.Motion.quick) { controlsVisible = true } } label: {
                                 Image(systemName: "slider.horizontal.3")
                                     .frame(width: 38, height: 38)
                                     .background(.ultraThinMaterial, in: Circle())
@@ -206,7 +206,7 @@ private struct TreasureDetail: View {
             Button(action: onClose) { Image(systemName: "xmark.circle.fill").font(.title3) }
         }
         .foregroundStyle(.white).padding(12)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .background(.ultraThinMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
     }
 }
 

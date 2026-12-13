@@ -10,7 +10,7 @@ struct DiscoverySourcePanel: View {
     @State private var addingSource = false
     @State private var addingLinks = false
     @State private var importedMedia: [PhotosPickerItem] = []
-    private let accent = Color(red: 0.48, green: 0.45, blue: 0.30)
+    private let accent = MoonTheme.accent
 
     var body: some View {
         VStack(spacing: 0) {
@@ -35,7 +35,7 @@ struct DiscoverySourcePanel: View {
                             .submitLabel(.search).onSubmit(search)
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
                     }
-                    .padding(14).background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+                    .padding(14).background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.small))
                     VStack(spacing: 0) {
                         panelAction("搜索所选来源", symbol: "magnifyingglass", color: .blue, action: search)
                         Divider().padding(.leading, 54)
@@ -62,7 +62,7 @@ struct DiscoverySourcePanel: View {
                         }
                     }
                     .padding(.horizontal, 12)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
+                    .background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                     HStack {
                         Text("分类").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                         Spacer()
@@ -95,7 +95,7 @@ struct DiscoverySourcePanel: View {
                             }.padding(.vertical, 13).padding(.horizontal, 12)
                             if source.id != model.mediaStore.enabledSources.last?.id { Divider().padding(.leading, 56) }
                         }
-                    }.background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
+                    }.background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                     Text("开关会保存。搜索只查询已启用的来源；需要密钥或地址的来源可点名称配置。")
                         .font(.caption).foregroundStyle(.secondary).padding(.horizontal, 4)
                 }.padding(16)

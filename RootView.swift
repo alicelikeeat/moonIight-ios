@@ -5,13 +5,6 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
-private enum MoonStyle {
-    static let background = Color(uiColor: .systemGroupedBackground)
-    static let accent = Color(red: 0.48, green: 0.45, blue: 0.30)
-    static let muted = Color.secondary
-    static let cardRadius: CGFloat = 24
-}
-
 // Keep the generator alive between touch-down and recognition. Creating a
 // generator at the instant a long press begins is unreliable on device: the
 // Taptic Engine may not have time to prepare before the menu animation starts.
@@ -84,7 +77,7 @@ struct RootView: View {
         case "mint": return .mint
         case "orange": return .orange
         case "custom": return Color(red: customTintRed, green: customTintGreen, blue: customTintBlue)
-        default: return MoonStyle.accent
+        default: return MoonTheme.accent
         }
     }
 
@@ -109,7 +102,7 @@ struct RootView: View {
                         refreshable(.discover) {
                             DiscoverView(query: $discoveryQuery, onSelect: { activePlayer = $0 }, onSources: {
                                 model.activeLongPressMenu = nil
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.88)) { discoverySourcesPresented = true }
+                                withAnimation(MoonTheme.Motion.spring) { discoverySourcesPresented = true }
                             })
                         }
                         .overlay {
@@ -147,7 +140,7 @@ struct RootView: View {
                 Group {
                     if blindExitVisible {
                         Button("退出盲盒") {
-                            withAnimation(.easeOut(duration: 0.22)) {
+                            withAnimation(MoonTheme.Motion.quick) {
                                 blindMode = false
                                 blindExitVisible = false
                             }
@@ -164,7 +157,7 @@ struct RootView: View {
                         Color.clear.frame(width: 86, height: 86)
                             .contentShape(Rectangle())
                             .onTapGesture(count: 3) {
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.82)) { blindExitVisible = true }
+                                withAnimation(MoonTheme.Motion.spring) { blindExitVisible = true }
                                 UIImpactFeedbackGenerator(style: .light).impactOccurred()
                             }
                             .accessibilityLabel("显示退出盲盒")
@@ -228,7 +221,7 @@ struct RootView: View {
                     .transition(.opacity)
                 }
             }
-            .animation(.spring(response: 0.28, dampingFraction: 0.76), value: model.activeLongPressMenu != nil)
+            .animation(MoonTheme.Motion.spring, value: model.activeLongPressMenu != nil)
         }
         .universalLongPress(target: .page(for: model.selectedTab))
         .overlay(alignment: .bottom) {
@@ -236,7 +229,7 @@ struct RootView: View {
                 .opacity(navigationVisible && !blindMode ? 1 : 0)
                 .offset(y: navigationVisible ? 0 : 28)
                 .allowsHitTesting(navigationVisible && !blindMode)
-                .animation(.easeOut(duration: 0.28), value: navigationVisible)
+                .animation(MoonTheme.Motion.standard, value: navigationVisible)
         }
         // The visible circles are deliberately decorative so their glass can
         // stay lightweight. This final transparent layer owns the real hit
@@ -245,7 +238,7 @@ struct RootView: View {
             priorityNavigationLayer.zIndex(1_000)
                 .opacity(navigationVisible && !blindMode ? 1 : 0)
                 .allowsHitTesting(navigationVisible && !blindMode)
-                .animation(.easeOut(duration: 0.28), value: navigationVisible)
+                .animation(MoonTheme.Motion.standard, value: navigationVisible)
         }
         // Observe taps without covering the feed with an invisible hit target.
         .background {
@@ -426,7 +419,7 @@ struct RootView: View {
                 .overlay(alignment: .bottomTrailing) {
                     if bottomFeedTab == tab && !bottomRefreshing {
                         Button {
-                            withAnimation(.easeOut(duration: 0.28)) {
+                            withAnimation(MoonTheme.Motion.standard) {
                                 proxy.scrollTo("feed-top-\(tab.rawValue)", anchor: .top)
                                 bottomFeedTab = nil
                             }
@@ -436,7 +429,7 @@ struct RootView: View {
                                 .font(.system(size: 14, weight: .bold))
                                 .frame(width: 38, height: 38)
                                 .background(.regularMaterial, in: Circle())
-                                .overlay(Circle().strokeBorder(.white.opacity(0.32)))
+                                .overlay(Circle().strokeBorder(MoonTheme.glassStroke))
                                 .shadow(color: .black.opacity(0.16), radius: 8, y: 3)
                         }
                         .accessibilityLabel("返回顶部")
@@ -509,7 +502,7 @@ struct RootView: View {
                             .scaleEffect(model.selectedTab == tab ? 1.10 : 1)
                             .rotationEffect(.degrees(model.selectedTab == tab ? 3 : 0))
                             .opacity(blindMode ? 0.01 : 1)
-                            .animation(.spring(response: 0.28, dampingFraction: 0.62), value: model.selectedTab)
+                            .animation(MoonTheme.Motion.bouncy, value: model.selectedTab)
                             .frame(width: diameter, height: diameter)
                             .moonGlassCircle(.button(for: tab))
                             .overlay(Circle().strokeBorder(model.selectedTab == tab ? activeButtonTint.opacity(0.62) : .clear, lineWidth: 1).allowsHitTesting(false))
@@ -576,12 +569,12 @@ struct RootView: View {
     private func selectTab(_ tab: AppTab) {
         revealNavigation()
         if tab == .camera { openCamera(video: false) }
-        else { withAnimation(.easeOut(duration: 0.16)) { model.selectedTab = tab } }
+        else { withAnimation(MoonTheme.Motion.quick) { model.selectedTab = tab } }
     }
 
     private func revealNavigation() {
         navigationHideTask?.cancel()
-        withAnimation(.easeOut(duration: 0.2)) { navigationVisible = true }
+        withAnimation(MoonTheme.Motion.quick) { navigationVisible = true }
         scheduleNavigationHide()
     }
 
@@ -595,7 +588,7 @@ struct RootView: View {
         navigationHideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: UInt64(navigationHideDelay * 1_000_000_000))
             guard !Task.isCancelled else { return }
-            withAnimation(.easeInOut(duration: 0.34)) { navigationVisible = false }
+            withAnimation(MoonTheme.Motion.standard) { navigationVisible = false }
         }
     }
 
@@ -731,7 +724,7 @@ private final class NativeSlidingTabBar: UITabBar, UITabBarDelegate, UIGestureRe
         appearance.configureWithDefaultBackground()
         appearance.backgroundEffect = UIBlurEffect(style: .systemChromeMaterial)
         appearance.backgroundColor = .clear
-        let selectedColor = UIColor(MoonStyle.accent)
+        let selectedColor = UIColor(MoonTheme.accent)
         appearance.stackedLayoutAppearance.selected.iconColor = selectedColor
         appearance.stackedLayoutAppearance.selected.titleTextAttributes = [.foregroundColor: selectedColor]
         appearance.stackedLayoutAppearance.normal.iconColor = .secondaryLabel
@@ -1315,7 +1308,7 @@ private struct LongPressRingOverlay: View {
                                 .opacity(style == .bubble && !ringAppeared ? 0.55 : 1)
                                 .position(x: center.x + (style == .bubble && !ringAppeared ? bubbleOrigin.x : offset.x),
                                           y: center.y + (style == .bubble && !ringAppeared ? bubbleOrigin.y : offset.y))
-                                .animation(.spring(response: 0.42, dampingFraction: 0.7).delay(Double(index) * 0.055), value: ringAppeared)
+                                .animation(MoonTheme.Motion.bouncy.delay(Double(index) * 0.055), value: ringAppeared)
                         }
                         Image(systemName: "ellipsis")
                                 .font(.system(size: 21, weight: .bold))
@@ -1328,7 +1321,7 @@ private struct LongPressRingOverlay: View {
                                 }
                         .position(center)
                         .scaleEffect(style == .bubble && !ringAppeared ? 0.84 : 1)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.68), value: ringAppeared)
+                        .animation(MoonTheme.Motion.bouncy, value: ringAppeared)
                     }
                 }
                 .scaleEffect(style == .bubble ? 1 : ringAppeared ? 1 : 0.72,
@@ -1341,7 +1334,7 @@ private struct LongPressRingOverlay: View {
                 .animation(.interactiveSpring(response: 0.16, dampingFraction: 0.78), value: menu.location)
             }
             .onAppear {
-                withAnimation(.spring(response: 0.34, dampingFraction: 0.68)) { ringAppeared = true }
+                withAnimation(MoonTheme.Motion.bouncy) { ringAppeared = true }
             }
             .onChange(of: menu.fingerDown) { fingerDown in
                 guard !fingerDown, selectionMode == .drag,
@@ -1620,7 +1613,7 @@ private struct DiscoverView: View {
                 }
             }
             .padding(.horizontal, 15).frame(height: 50)
-            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 17))
+            .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
             VStack(alignment: .leading, spacing: 6) {
                 HStack {
                     Text("横幅大小").font(.subheadline.weight(.medium))
@@ -1639,7 +1632,7 @@ private struct DiscoverView: View {
                     }
                 } label: {
                     Label("搜索", systemImage: "magnifyingglass").font(.subheadline.weight(.medium))
-                }.buttonStyle(.plain).foregroundStyle(MoonStyle.accent)
+                }.buttonStyle(.plain).foregroundStyle(MoonTheme.accent)
             }
             let results = query.isEmpty ? model.mediaStore.discoverItems : model.mediaStore.searchResults
             if results.isEmpty {
@@ -1681,15 +1674,15 @@ private struct DiscoverTile: View {
             }
             .frame(height: compact ? 155 : 220)
             VStack(alignment: .leading, spacing: 5) {
-                Text("精选内容源").font(.caption.weight(.semibold)).foregroundStyle(MoonStyle.accent)
+                Text("精选内容源").font(.caption.weight(.semibold)).foregroundStyle(MoonTheme.accent)
                 Text("发现值得收藏的新内容")
                     .font(compact ? .subheadline.weight(.semibold) : .headline)
                     .lineLimit(2)
             }.padding(13)
         }
-        .background(Color(uiColor: .secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 21, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 21).strokeBorder(.white.opacity(0.55), lineWidth: 1))
+        .background(MoonTheme.cardBackground)
+        .clipShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
+        .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(MoonTheme.glassStrokeStrong, lineWidth: 1))
         .shadow(color: .black.opacity(0.06), radius: 12, y: 5)
     }
 }
@@ -1704,7 +1697,7 @@ private struct MoonInteractiveButtonStyle: ButtonStyle {
             .opacity(blind ? 0.01 : 1)
             .scaleEffect(configuration.isPressed ? 0.94 : 1)
             .brightness(configuration.isPressed ? 0.08 : 0)
-            .animation(.spring(response: 0.22, dampingFraction: 0.68), value: configuration.isPressed)
+            .animation(MoonTheme.Motion.press, value: configuration.isPressed)
     }
 }
 
@@ -2031,7 +2024,7 @@ private struct MediaEntryCard: View {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.title2)
                             .symbolRenderingMode(.palette)
-                            .foregroundStyle(.white, MoonStyle.accent)
+                            .foregroundStyle(.white, MoonTheme.accent)
                             .padding(9)
                     }
                     Text(model.mediaStore.enabledSources.first(where: { $0.id == entry.source })?.name ?? MediaSource.defaults.first(where: { $0.kind == entry.platform })?.name ?? entry.platform)
@@ -2052,11 +2045,11 @@ private struct MediaEntryCard: View {
                 }.padding(12)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(uiColor: .secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(isSelected ? MoonStyle.accent : .white.opacity(0.55), lineWidth: isSelected ? 2 : 1))
+        .background(MoonTheme.cardBackground)
+        .clipShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
+        .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(isSelected ? MoonTheme.accent : MoonTheme.glassStrokeStrong, lineWidth: isSelected ? 2 : 1))
         .shadow(color: .black.opacity(0.055), radius: 10, y: 4)
-        .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .contentShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
         .background { MediaCardHitAnchor(entryID: entry.id).allowsHitTesting(false).accessibilityHidden(true) }
         .modifier(NativeMediaCardInteractions(
             holdEnabled: model.cardLongPressEnabled,
@@ -2107,7 +2100,7 @@ private struct MediaEntryCard: View {
     }
 
     private var fallback: some View {
-        LinearGradient(colors: [MoonStyle.accent.opacity(0.72), Color.indigo.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [MoonTheme.accent.opacity(0.72), Color.indigo.opacity(0.3)], startPoint: .topLeading, endPoint: .bottomTrailing)
             .overlay(Image(systemName: "play.rectangle.fill").font(.system(size: 32)).foregroundStyle(.white.opacity(0.75)))
     }
 }
@@ -2120,7 +2113,7 @@ private struct LocalVideoPoster: View {
             if let poster {
                 Image(uiImage: poster).resizable().scaledToFill()
             } else {
-                LinearGradient(colors: [MoonStyle.accent.opacity(0.65), .indigo.opacity(0.36)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                LinearGradient(colors: [MoonTheme.accent.opacity(0.65), .indigo.opacity(0.36)], startPoint: .topLeading, endPoint: .bottomTrailing)
             }
             Image(systemName: "play.fill").font(.system(size: 18, weight: .bold)).foregroundStyle(.white)
                 .frame(width: 44, height: 44).background(.ultraThinMaterial, in: Circle())
@@ -2236,7 +2229,7 @@ struct MediaPlayerView: View {
             }
         }
         .contentShape(Rectangle())
-        .onTapGesture { withAnimation(.easeInOut(duration: 0.18)) { controlsVisible.toggle() } }
+        .onTapGesture { withAnimation(MoonTheme.Motion.quick) { controlsVisible.toggle() } }
         .preferredColorScheme(.dark)
         .task(id: entry.id) {
             if entry.kind == .video, let url = entry.remoteURL {
@@ -2266,7 +2259,7 @@ struct MediaPlayerView: View {
             // shipped player still enters its normal immersive auto-hide mode.
             guard !ProcessInfo.processInfo.arguments.contains("--scroll-ui-tests") else { return }
             try? await Task.sleep(nanoseconds: 2_600_000_000)
-            if !Task.isCancelled { withAnimation(.easeOut(duration: 0.2)) { controlsVisible = false } }
+            if !Task.isCancelled { withAnimation(MoonTheme.Motion.quick) { controlsVisible = false } }
         }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { note in
             guard let item = note.object as? AVPlayerItem, item === player?.currentItem else { return }
@@ -2518,7 +2511,7 @@ private struct MomentsView: View {
                         }.accessibilityLabel("发布动态")
                     }.padding(14)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .clipShape(RoundedRectangle.moon(MoonTheme.Radius.large))
                 HStack {
                     Text("最近动态").font(.title3.bold())
                     Spacer()
@@ -2527,7 +2520,7 @@ private struct MomentsView: View {
                             Button(option) { timelineFilter = option }
                         }
                     } label: { Label(timelineFilter, systemImage: "line.3.horizontal.decrease.circle") }
-                    .buttonStyle(.plain).foregroundStyle(MoonStyle.accent)
+                    .buttonStyle(.plain).foregroundStyle(MoonTheme.accent)
                 }
                 let filteredMoments = model.moments.filter { moment in
                     switch timelineFilter {
@@ -2546,7 +2539,7 @@ private struct MomentsView: View {
                                 Group {
                                     if moment.isVirtual {
                                         Image(systemName: "person.crop.circle.fill").resizable().scaledToFit()
-                                            .foregroundStyle(MoonStyle.accent)
+                                            .foregroundStyle(MoonTheme.accent)
                                     } else {
                                         ProfileBackgroundMedia(target: .avatar, paused: true)
                                     }
@@ -2582,7 +2575,7 @@ private struct MomentsView: View {
                                 Button { model.toggleMomentLike(moment.id) } label: {
                                     Label("\(moment.likes)", systemImage: moment.likedByMe ? "heart.fill" : "heart")
                                 }
-                                .foregroundStyle(moment.likedByMe ? .pink : MoonStyle.accent).accessibilityIdentifier("moment-like-\(moment.id)")
+                                .foregroundStyle(moment.likedByMe ? .pink : MoonTheme.accent).accessibilityIdentifier("moment-like-\(moment.id)")
                                 if !moment.comments.isEmpty {
                                     Button {
                                         commentTargetID = moment.id
@@ -2612,8 +2605,8 @@ private struct MomentsView: View {
                             }
                         }
                         .padding(16)
-                        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22))
-                        .contentShape(RoundedRectangle(cornerRadius: 22))
+                        .background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                        .contentShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
                         .accessibilityElement(children: .contain)
                         // This is deliberately simultaneous: a vertical drag
                         // remains owned by the feed, while a stationary hold
@@ -2731,11 +2724,11 @@ private struct MomentAttachmentPreview: View {
         }
         .frame(width: bounds.size.width, height: 210).clipped()
         }.frame(height: 210)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .animation(.easeOut(duration: 0.16), value: isPlaying)
+        .clipShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
+        .animation(MoonTheme.Motion.quick, value: isPlaying)
     }
     private var attachmentFallback: some View {
-        LinearGradient(colors: [MoonStyle.accent.opacity(0.72), .indigo.opacity(0.34)], startPoint: .topLeading, endPoint: .bottomTrailing)
+        LinearGradient(colors: [MoonTheme.accent.opacity(0.72), .indigo.opacity(0.34)], startPoint: .topLeading, endPoint: .bottomTrailing)
             .overlay(Image(systemName: "play.rectangle.fill").font(.largeTitle).foregroundStyle(.white.opacity(0.82)))
     }
 }
@@ -2868,7 +2861,7 @@ private struct MeView: View {
                     }
                     if !coverPath.isEmpty {
                         ProfileBackgroundMedia(target: .cover).frame(height: 150)
-                            .clipShape(RoundedRectangle(cornerRadius: 24))
+                            .clipShape(RoundedRectangle.moon(MoonTheme.Radius.large))
                     }
                     NavigationLink(value: AppCommand.profile) {
                         HStack(spacing: 14) {
@@ -2879,7 +2872,7 @@ private struct MeView: View {
                             }
                             Spacer()
                             Image(systemName: "chevron.right").foregroundStyle(.tertiary)
-                        }.padding(18).background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+                        }.padding(18).background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.large))
                     }.buttonStyle(.plain)
                     HStack(spacing: 10) {
                         StatCard(value: "\(model.moments.count)", label: "动态")
@@ -2895,7 +2888,7 @@ private struct MeView: View {
                         NavigationLink(value: AppCommand.messages) { MenuRow(symbol: "bubble.left.and.bubble.right.fill", title: "消息", color: .purple) }
                     }
                     .buttonStyle(.plain).padding(.horizontal, 14)
-                    .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+                    .background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.large))
                 }.padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 96)
             }
             .scrollIndicators(.hidden)
@@ -2940,7 +2933,7 @@ private struct VirtualFriendsView: View {
                                         }
                                         Label("\(post.likes) 赞 · \(post.comments.count) 评论 · \(post.reposts) 转发", systemImage: "heart")
                                             .font(.caption).foregroundStyle(.secondary)
-                                    }.padding(14).background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+                                    }.padding(14).background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                                 }
                                 if model.moments.allSatisfy({ $0.authorName != name }) {
                                     EmptyPanel(title: "还没有动态", detail: "开启虚拟好友自动动态后，这里会显示其分享。", symbol: "person.crop.circle")
@@ -3008,7 +3001,7 @@ private struct ProfileEditView: View {
                 NavigationLink("调整头像画面与背景") { BackgroundEditorView(target: .avatar) }
             }
             Section("顶部封面") {
-                ProfileBackgroundMedia(target: .cover).frame(height: 130).clipShape(RoundedRectangle(cornerRadius: 16))
+                ProfileBackgroundMedia(target: .cover).frame(height: 130).clipShape(RoundedRectangle.moon(MoonTheme.Radius.small))
                 PhotosPicker(selection: $cover, matching: .any(of: [.images, .videos])) {
                     Label("选择顶部封面照片或视频", systemImage: "rectangle.fill")
                 }
@@ -3045,7 +3038,7 @@ private struct CameraView: View {
                 PageHeader(title: "拍摄", subtitle: "捕捉此刻", symbol: "camera")
                 if let capturedImage {
                     Image(uiImage: capturedImage).resizable().scaledToFit()
-                        .clipShape(RoundedRectangle(cornerRadius: 24))
+                        .clipShape(RoundedRectangle.moon(MoonTheme.Radius.large))
                         .frame(maxHeight: 420)
                     Button {
                         if let data = capturedImage.jpegData(compressionQuality: 0.92) {
@@ -3055,7 +3048,7 @@ private struct CameraView: View {
                     } label: {
                         Label("保存到库", systemImage: "square.and.arrow.down")
                             .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                    }.buttonStyle(MoonGlassButtonStyle(prominent: true)).tint(MoonStyle.accent)
+                    }.buttonStyle(MoonGlassButtonStyle(prominent: true)).tint(MoonTheme.accent)
                 } else {
                     EmptyPanel(title: "准备好记录此刻了吗？", detail: "拍摄或从照片图库导入，内容会保存到库。", symbol: "camera")
                     Button {
@@ -3065,7 +3058,7 @@ private struct CameraView: View {
                     } label: {
                         Label("打开相机", systemImage: "camera.fill")
                             .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                    }.buttonStyle(MoonGlassButtonStyle(prominent: true)).tint(MoonStyle.accent)
+                    }.buttonStyle(MoonGlassButtonStyle(prominent: true)).tint(MoonTheme.accent)
                     Button {
                         captureVideo = true
                         if UIImagePickerController.isSourceTypeAvailable(.camera) { showCamera = true }
@@ -3238,17 +3231,17 @@ private struct LibraryView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Button(selectionMode ? "取消" : "选择") {
-                    withAnimation(.easeInOut(duration: 0.2)) {
+                    withAnimation(MoonTheme.Motion.quick) {
                         selectionMode.toggle()
                         selectedIDs.removeAll()
                     }
                 }
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(MoonStyle.accent)
+                .foregroundStyle(MoonTheme.accent)
                 if selectionMode {
                     Button("全选") { selectedIDs = Set(visibleItems.map(\.id)) }
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(MoonStyle.accent)
+                        .foregroundStyle(MoonTheme.accent)
                 }
                 Spacer()
                 Text("库").font(.title2.bold())
@@ -3263,10 +3256,10 @@ private struct LibraryView: View {
                     }
                 } label: {
                     Image(systemName: "text.badge.play").font(.subheadline.weight(.semibold))
-                }.buttonStyle(.plain).foregroundStyle(MoonStyle.accent)
+                }.buttonStyle(.plain).foregroundStyle(MoonTheme.accent)
                 PhotosPicker(selection: $folderImportSelection, matching: .any(of: [.images, .videos])) {
                     Label(selectedFolder == nil ? "导入" : "导入到文件夹", systemImage: "plus").font(.subheadline.weight(.semibold))
-                }.buttonStyle(.plain).foregroundStyle(MoonStyle.accent)
+                }.buttonStyle(.plain).foregroundStyle(MoonTheme.accent)
             }
             if selectedFolder == nil {
                 Button { showingTreasureMap = true } label: {
@@ -3285,8 +3278,8 @@ private struct LibraryView: View {
                     }
                     .padding(14)
                     .foregroundStyle(.primary)
-                    .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(.white.opacity(0.3)))
+                    .background(.thinMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                    .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(MoonTheme.glassStroke))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("library-treasure-map")
@@ -3306,7 +3299,7 @@ private struct LibraryView: View {
                         Button("重命名") { folderName = selectedFolder.name; showingRenameFolder = true }
                         Button("删除文件夹", role: .destructive) { showingDeleteFolder = true }
                     } label: { Image(systemName: "ellipsis.circle") }
-                }.font(.subheadline.weight(.medium)).buttonStyle(.plain).foregroundStyle(MoonStyle.accent)
+                }.font(.subheadline.weight(.medium)).buttonStyle(.plain).foregroundStyle(MoonTheme.accent)
             } else {
                 Menu {
                     ForEach(["全部", "继续观看", "未观看", "收藏", "下载"], id: \.self) { choice in
@@ -3317,7 +3310,7 @@ private struct LibraryView: View {
                         .font(.subheadline.weight(.medium))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
-                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
+                        .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.small))
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("library-filter-menu")
@@ -3337,7 +3330,7 @@ private struct LibraryView: View {
                     }
                     HStack {
                         Button(filter == "收藏" && selectedFolderID == nil ? "取消收藏" : "收藏") {
-                            withAnimation(.easeOut(duration: 0.2)) {
+                            withAnimation(MoonTheme.Motion.quick) {
                                 for entry in visibleItems where selectedIDs.contains(entry.id) {
                                     let shouldRemove = filter == "收藏" && selectedFolderID == nil
                                     if entry.isFavorite == shouldRemove { model.mediaStore.toggleFavorite(entry) }
@@ -3353,7 +3346,7 @@ private struct LibraryView: View {
                         .disabled(!canDownloadSelection)
                         Spacer()
                         Button("删除", role: .destructive) {
-                            withAnimation(.easeOut(duration: 0.25)) {
+                            withAnimation(MoonTheme.Motion.standard) {
                                 for entry in visibleItems where selectedIDs.contains(entry.id) { model.mediaStore.delete(entry) }
                                 selectedIDs.removeAll()
                             }
@@ -3364,7 +3357,7 @@ private struct LibraryView: View {
             }
             if visibleItems.isEmpty {
                 if let selectedImage {
-                    selectedImage.resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 20))
+                    selectedImage.resizable().scaledToFit().clipShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
                 } else {
                     EmptyPanel(title: selectedFolder != nil ? "文件夹还是空的" : filter == "下载" ? "还没有下载内容" : "媒体会显示在这里", detail: selectedFolder != nil ? "返回全部内容，选择条目后移入此文件夹。" : "导入照片或视频，或从首页随机添加内容。", symbol: "photo.on.rectangle.angled")
                 }
@@ -3394,7 +3387,7 @@ private struct LibraryView: View {
         }
         .padding(.horizontal, 18).padding(.top, 12).padding(.bottom, 24)
         .padding(.bottom, 72)
-        .animation(.easeOut(duration: 0.22), value: visibleItems.map(\.id))
+        .animation(MoonTheme.Motion.quick, value: visibleItems.map(\.id))
     }
 
     private func timeLabel(_ seconds: Double) -> String {
@@ -3410,14 +3403,14 @@ private struct LibraryView: View {
                 Button { folderName = ""; showingCreateFolder = true } label: {
                     Label("新建文件夹", systemImage: "folder.badge.plus")
                         .font(.subheadline.weight(.semibold))
-                }.buttonStyle(.plain).foregroundStyle(MoonStyle.accent)
+                }.buttonStyle(.plain).foregroundStyle(MoonTheme.accent)
             }
             if model.mediaStore.folders.isEmpty {
                 Text("新建文件夹，将喜欢的内容放在一起。")
                     .font(.subheadline).foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
-                    .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18))
+                    .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
             } else {
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                     ForEach(model.mediaStore.folders) { folder in
@@ -3460,8 +3453,8 @@ private struct LibraryView: View {
                             .frame(width: 142, height: 100, alignment: .leading)
                             .padding(12)
                             .foregroundStyle(.primary)
-                            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(.white.opacity(0.32)))
+                            .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
+                            .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(MoonTheme.glassStroke))
                         }
                         .buttonStyle(.plain)
                         .disabled(count == 0)
@@ -3482,7 +3475,7 @@ private struct LibraryView: View {
                         if contents.indices.contains(index) {
                             folderThumbnail(contents[index])
                         } else {
-                            LinearGradient(colors: [MoonStyle.accent.opacity(0.75), .indigo.opacity(0.75)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                            LinearGradient(colors: [MoonTheme.accent.opacity(0.75), .indigo.opacity(0.75)], startPoint: .topLeading, endPoint: .bottomTrailing)
                         }
                     }.frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
                 }
@@ -3500,8 +3493,8 @@ private struct LibraryView: View {
             .foregroundStyle(.white).padding(12)
         }
         .frame(height: 118)
-        .clipShape(RoundedRectangle(cornerRadius: 18))
-        .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(selectedFolderID == folder.id ? MoonStyle.accent : .white.opacity(0.3), lineWidth: selectedFolderID == folder.id ? 2 : 0.7))
+        .clipShape(RoundedRectangle.moon(MoonTheme.Radius.medium))
+        .overlay(RoundedRectangle.moon(MoonTheme.Radius.medium).strokeBorder(selectedFolderID == folder.id ? MoonTheme.accent : MoonTheme.glassStroke, lineWidth: selectedFolderID == folder.id ? 2 : 0.7))
         .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
         .accessibilityLabel("\(folder.name)，\(model.mediaStore.items(in: folder).count) 项")
     }
@@ -3515,7 +3508,7 @@ private struct LibraryView: View {
                     placeholder: { Color.gray.opacity(0.4) }
             }
         } else {
-            LinearGradient(colors: [.indigo.opacity(0.65), MoonStyle.accent.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [.indigo.opacity(0.65), MoonTheme.accent.opacity(0.8)], startPoint: .topLeading, endPoint: .bottomTrailing)
         }
     }
 
@@ -3681,7 +3674,7 @@ private struct GlobalAssistantSearchOverlay: View {
                         FlowLayout(spacing: 9) {
                             Button { onChat(cleanQuery) } label: {
                                 Label("问 \(provider.title)", systemImage: "bubble.left.and.bubble.right.fill")
-                            }.globalSearchBubble(tint: MoonStyle.accent)
+                            }.globalSearchBubble(tint: MoonTheme.accent)
 
                             ForEach(matches) { command in
                                 Button { onCommand(command) } label: {
@@ -3696,7 +3689,7 @@ private struct GlobalAssistantSearchOverlay: View {
                 .frame(width: min(proxy.size.width - 32, 430), alignment: .leading)
                 .position(x: proxy.size.width / 2,
                           y: min(max(presentation.location.y, 138), max(138, proxy.size.height - 250)))
-                .animation(.spring(response: 0.34, dampingFraction: 0.78), value: matches.map(\.rawValue))
+                .animation(MoonTheme.Motion.spring, value: matches.map(\.rawValue))
             }
         }
         .onAppear { DispatchQueue.main.async { focused = true } }
@@ -3897,7 +3890,7 @@ private struct AssistantDock: View {
                         } label: {
                             Label(command.title, systemImage: command.symbol)
                         }
-                        .globalSearchBubble(tint: MoonStyle.accent)
+                        .globalSearchBubble(tint: MoonTheme.accent)
                         .accessibilityIdentifier("assistant-command-" + command.rawValue)
                     }
                 }
@@ -3924,7 +3917,7 @@ private struct AssistantDock: View {
                     .accessibilityIdentifier("assistant-input")
                 Button(action: submit) {
                     Image(systemName: "arrow.up").font(.headline.weight(.bold))
-                        .foregroundStyle(MoonStyle.accent).frame(width: 38, height: 38)
+                        .foregroundStyle(MoonTheme.accent).frame(width: 38, height: 38)
                 }
                 .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 .accessibilityLabel("发送给 " + provider.title)
@@ -3933,8 +3926,8 @@ private struct AssistantDock: View {
             .overlay(Capsule().strokeBorder(.white.opacity(0.28)))
             .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
         }
-        .animation(.spring(response: 0.3, dampingFraction: 0.82), value: matches.map(\.rawValue))
-        .animation(.easeOut(duration: 0.2), value: focused)
+        .animation(MoonTheme.Motion.spring, value: matches.map(\.rawValue))
+        .animation(MoonTheme.Motion.quick, value: focused)
         // Keep the input and command bubbles as separate accessibility elements.
         .accessibilityElement(children: .contain)
         .onChange(of: focused) { onFocusChange($0) }
@@ -4048,7 +4041,7 @@ private struct AssistantChatView: View {
         VStack(spacing: 0) {
             if messages.isEmpty {
                 VStack(spacing: 12) {
-                    Image(systemName: "sparkles").font(.system(size: 34)).foregroundStyle(MoonStyle.accent)
+                    Image(systemName: "sparkles").font(.system(size: 34)).foregroundStyle(MoonTheme.accent)
                     Text(provider.title).font(.title3.weight(.semibold))
                     Text("可向它提问、整理观看计划或解释内容。").foregroundStyle(.secondary)
                 }
@@ -4060,11 +4053,11 @@ private struct AssistantChatView: View {
                             ForEach(messages) { message in
                                 HStack {
                                     if message.role == .assistant {
-                                        Text(message.text).padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                        Text(message.text).padding(12).background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                                         Spacer(minLength: 42)
                                     } else {
                                         Spacer(minLength: 42)
-                                        Text(message.text).foregroundStyle(.white).padding(12).background(MoonStyle.accent, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+                                        Text(message.text).foregroundStyle(.white).padding(12).background(MoonTheme.accent, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
                                     }
                                 }.id(message.id)
                             }
@@ -4086,7 +4079,7 @@ private struct AssistantChatView: View {
                 TextField("询问 \(provider.title)", text: $draft, axis: .vertical)
                     .lineLimit(1...5).submitLabel(.send).onSubmit { Task { await send() } }
                 Button { Task { await send() } } label: {
-                    Image(systemName: "arrow.up").foregroundStyle(.white).frame(width: 38, height: 38).background(MoonStyle.accent, in: Circle())
+                    Image(systemName: "arrow.up").foregroundStyle(.white).frame(width: 38, height: 38).background(MoonTheme.accent, in: Circle())
                 }.disabled(sending || draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             }
             .padding(10).background(.regularMaterial, in: Capsule()).padding()
@@ -4215,13 +4208,13 @@ private struct EmptyPanel: View {
     let symbol: String
     var body: some View {
         VStack(spacing: 12) {
-            Image(systemName: symbol).font(.system(size: 30, weight: .light)).foregroundStyle(MoonStyle.accent)
-                .frame(width: 66, height: 66).background(MoonStyle.accent.opacity(0.1), in: Circle())
+            Image(systemName: symbol).font(.system(size: 30, weight: .light)).foregroundStyle(MoonTheme.accent)
+                .frame(width: 66, height: 66).background(MoonTheme.accent.opacity(0.1), in: Circle())
             Text(title).font(.headline)
             Text(detail).font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity).padding(.vertical, 34).padding(.horizontal, 18)
-        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 24))
+        .background(.regularMaterial, in: RoundedRectangle.moon(MoonTheme.Radius.large))
     }
 }
 
@@ -4233,7 +4226,7 @@ private struct StatCard: View {
             Text(value).font(.title2.bold())
             Text(label).font(.caption).foregroundStyle(.secondary)
         }.frame(maxWidth: .infinity).padding(.vertical, 14)
-            .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+            .background(MoonTheme.cardBackground, in: RoundedRectangle.moon(MoonTheme.Radius.medium))
     }
 }
 

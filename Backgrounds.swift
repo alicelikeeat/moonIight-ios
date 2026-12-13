@@ -27,7 +27,7 @@ struct MoonGlassButtonStyle: ButtonStyle {
             .contentShape(Rectangle())
             .background { GlassCapsule(prominent: prominent).allowsHitTesting(false).accessibilityHidden(true) }
             .scaleEffect(configuration.isPressed ? 0.95 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .animation(MoonTheme.Motion.press, value: configuration.isPressed)
     }
 }
 
@@ -458,7 +458,7 @@ struct ProfileBackgroundMedia: View {
     var paused = false
     var body: some View {
         ZStack {
-            LinearGradient(colors: [.indigo.opacity(0.7), Color(red: 0.48, green: 0.45, blue: 0.30)], startPoint: .topLeading, endPoint: .bottomTrailing)
+            LinearGradient(colors: [.indigo.opacity(0.7), MoonTheme.accent], startPoint: .topLeading, endPoint: .bottomTrailing)
             if let config = store.resolved(target) { BackgroundMediaLayer(configuration: config, paused: paused) }
             else if target == .avatar { Image(systemName: "person.fill").resizable().scaledToFit().foregroundStyle(.white.opacity(0.9)).padding(14) }
         }
@@ -525,9 +525,9 @@ struct MediaGlassCircle: ViewModifier {
             else { decorated.glassEffect(.regular.interactive(), in: Circle()).modifier(BackgroundClock(list: playlist, phase: scenePhase, reduceMotion: reduceMotion, advance: advance)).scaleEffect(size.circleScale) }
         } else {
             if let configuration {
-                decorated.foregroundStyle(configuration.veil.foreground).background(.ultraThinMaterial, in: Circle()).overlay(Circle().strokeBorder(.white.opacity(0.55), lineWidth: 1)).modifier(BackgroundClock(list: playlist, phase: scenePhase, reduceMotion: reduceMotion, advance: advance)).scaleEffect(size.circleScale)
+                decorated.foregroundStyle(configuration.veil.foreground).background(.ultraThinMaterial, in: Circle()).overlay(Circle().strokeBorder(MoonTheme.glassStrokeStrong, lineWidth: 1)).modifier(BackgroundClock(list: playlist, phase: scenePhase, reduceMotion: reduceMotion, advance: advance)).scaleEffect(size.circleScale)
             } else {
-                decorated.background(.ultraThinMaterial, in: Circle()).overlay(Circle().strokeBorder(.white.opacity(0.55), lineWidth: 1)).modifier(BackgroundClock(list: playlist, phase: scenePhase, reduceMotion: reduceMotion, advance: advance)).scaleEffect(size.circleScale)
+                decorated.background(.ultraThinMaterial, in: Circle()).overlay(Circle().strokeBorder(MoonTheme.glassStrokeStrong, lineWidth: 1)).modifier(BackgroundClock(list: playlist, phase: scenePhase, reduceMotion: reduceMotion, advance: advance)).scaleEffect(size.circleScale)
             }
         }
     }
