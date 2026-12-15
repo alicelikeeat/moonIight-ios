@@ -245,7 +245,7 @@ final class AppModel: ObservableObject {
         var updated = moments
         let author = UserDefaults.standard.string(forKey: "moonlight.profile.displayName") ?? "我的朋友"
         updated.insert(MomentPost(text: text, attachment: attachment, authorName: author), at: 0)
-        withAnimation(.easeOut(duration: 0.22)) { moments = Array(updated.prefix(500)) }
+        withAnimation(MoonStyle.Motion.quick) { moments = Array(updated.prefix(500)) }
     }
 
     func toggleMomentLike(_ id: String) {
@@ -257,7 +257,7 @@ final class AppModel: ObservableObject {
     }
 
     func deleteMoment(_ id: String) {
-        withAnimation(.easeOut(duration: 0.22)) { moments.removeAll { $0.id == id } }
+        withAnimation(MoonStyle.Motion.quick) { moments.removeAll { $0.id == id } }
     }
     #if DEBUG
     func prepareWideMomentUITest(_ entry: MediaEntry) {
@@ -280,7 +280,7 @@ final class AppModel: ObservableObject {
         let original = updated[index]
         updated[index].reposts += 1
         updated.insert(MomentPost(text: "转发了 \(original.authorName) 的动态：\(original.text)", attachment: original.attachment), at: 0)
-        withAnimation(.easeOut(duration: 0.22)) { moments = Array(updated.prefix(500)) }
+        withAnimation(MoonStyle.Motion.quick) { moments = Array(updated.prefix(500)) }
     }
 
     func runVirtualActivityLoop() async {

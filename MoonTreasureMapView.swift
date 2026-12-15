@@ -189,7 +189,7 @@ struct MoonTreasureMapView: View {
                 TreasurePhysicsGlass(projection: glassProjection)
                 SpriteView(scene: scene, options: [.allowsTransparency]).contentShape(Rectangle())
             }
-                .clipShape(RoundedRectangle(cornerRadius: 24)).padding(.horizontal, 14)
+                .clipShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge)).padding(.horizontal, 14)
                 .accessibilityIdentifier("moon-treasure-map")
                 .onAppear {
                     if scene.children.isEmpty || sceneDirty { configureScene() }
@@ -856,7 +856,7 @@ private struct TreasureOrganizedCard: View {
         }
         .frame(maxWidth: .infinity).padding(8)
         .background { MoonGlassBackdrop(radius: 16) }
-        .contentShape(RoundedRectangle(cornerRadius: 16))
+        .contentShape(RoundedRectangle.moon(MoonStyle.Radius.medium))
         .modifier(NativeMediaCardInteractions(holdEnabled: true, onTap: onOpen, onHold: onHold))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)
@@ -882,7 +882,7 @@ private struct TreasureThumbnail: View {
                 TreasureVideoSurface(player: player).allowsHitTesting(false).accessibilityHidden(true)
             }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 12))
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.small))
         .overlay(alignment: .topTrailing) {
             if entry.kind == .video {
                 Text("视频").font(.caption2).padding(4)

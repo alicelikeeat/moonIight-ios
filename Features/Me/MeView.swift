@@ -29,7 +29,7 @@ struct MeView: View {
                     }
                     if !coverPath.isEmpty {
                         ProfileBackgroundMedia(target: .cover).frame(height: 150)
-                            .clipShape(RoundedRectangle(cornerRadius: 24))
+                            .clipShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge))
                     }
                     NavigationLink(value: AppCommand.profile) {
                         HStack(spacing: 14) {
@@ -41,7 +41,7 @@ struct MeView: View {
                             Spacer()
                             Image(systemName: "chevron.right").foregroundStyle(.tertiary)
                         }.padding(18).moonSingleGlass(radius: 24)
-                            .contentShape(RoundedRectangle(cornerRadius: 24))
+                            .contentShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge))
                     }.buttonStyle(.moonJelly)
                     HStack(spacing: 10) {
                         StatCard(value: "\(model.moments.count)", label: "动态")
@@ -182,7 +182,7 @@ struct ProfileEditView: View {
                 NavigationLink("调整头像画面与背景") { BackgroundEditorView(target: .avatar) }
             }
             Section("顶部封面") {
-                ProfileBackgroundMedia(target: .cover).frame(height: 130).clipShape(RoundedRectangle(cornerRadius: 16))
+                ProfileBackgroundMedia(target: .cover).frame(height: 130).clipShape(RoundedRectangle.moon(MoonStyle.Radius.medium))
                 PhotosPicker(selection: $cover, matching: .any(of: [.images, .videos])) {
                     Label("选择顶部封面照片或视频", systemImage: "rectangle.fill")
                 }

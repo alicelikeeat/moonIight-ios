@@ -122,9 +122,9 @@ struct DiscoverTile: View {
                     .lineLimit(2)
             }.padding(13)
         }
-        .background(Color(uiColor: .secondarySystemGroupedBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 21, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 21).strokeBorder(.white.opacity(0.55), lineWidth: 1))
+        .background(MoonStyle.cardBackground)
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
+        .overlay(RoundedRectangle.moon(MoonStyle.Radius.large).strokeBorder(.white.opacity(0.55), lineWidth: 1))
         .shadow(color: .black.opacity(0.06), radius: 12, y: 5)
     }
 }

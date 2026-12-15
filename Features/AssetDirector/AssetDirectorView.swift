@@ -290,10 +290,10 @@ struct AssetThumbnail: View {
     @State private var image: UIImage?
     var body: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 8).fill(Color.primary.opacity(0.06))
+            RoundedRectangle.moon(MoonStyle.Radius.xSmall).fill(Color.primary.opacity(0.06))
             if let image { Image(uiImage: image).resizable().scaledToFill() } else { Image(systemName: icon).foregroundStyle(.secondary) }
         }
-        .frame(width: side, height: side).clipShape(RoundedRectangle(cornerRadius: 8))
+        .frame(width: side, height: side).clipShape(RoundedRectangle.moon(MoonStyle.Radius.xSmall))
         .accessibilityHidden(true)
         .task(id: record.assetID) {
             guard let url = AIAssetDirector.shared.fileURL(record.storage) else { return }

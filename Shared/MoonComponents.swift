@@ -5,11 +5,47 @@ import SwiftUI
 import UIKit
 import UniformTypeIdentifiers
 
+/// 月光的设计令牌：颜色、圆角和通用动画只在这里定义一次。
+/// 玻璃表面本身由 MoonGlassBackdrop / moonCard / moonLiquidSurface 负责，
+/// 玻璃动效由 MoonGlassMotion 和 MoonLiquidMotion 负责；这里管其余的界面数值。
 enum MoonStyle {
     static let background = Color(uiColor: .systemGroupedBackground)
     static let accent = Color(red: 0.48, green: 0.45, blue: 0.30)
     static let muted = Color.secondary
-    static let cardRadius: CGFloat = 24
+    static let cardRadius: CGFloat = Radius.xLarge
+    /// 列表行、设置卡片等实色内容的底色。
+    static var cardBackground: Color { Color(uiColor: .secondarySystemGroupedBackground) }
+
+    /// 圆角档位。页面不再直接写数字，相近的值归到同一档。
+    enum Radius {
+        static let xSmall: CGFloat = 10
+        static let small: CGFloat = 12
+        static let medium: CGFloat = 16
+        static let large: CGFloat = 20
+        static let xLarge: CGFloat = 24
+        static let xxLarge: CGFloat = 30
+    }
+
+    /// 普通界面切换用的动画（兼容 iOS 16）。
+    enum Motion {
+        /// 按下反馈。
+        static var press: Animation { .easeOut(duration: 0.12) }
+        /// 显示、隐藏控件，切换小状态。
+        static var quick: Animation { .easeOut(duration: 0.2) }
+        /// 导航栏出现、收起，较大的布局变化。
+        static var standard: Animation { .easeOut(duration: 0.28) }
+        /// 菜单、面板弹出。
+        static var spring: Animation { .spring(response: 0.3, dampingFraction: 0.82) }
+        /// 带一点回弹的强调动画（底栏选中、长按圆环）。
+        static var bouncy: Animation { .spring(response: 0.3, dampingFraction: 0.68) }
+    }
+}
+
+extension RoundedRectangle {
+    /// 统一使用连续曲率圆角，和系统控件的形状一致。
+    static func moon(_ radius: CGFloat) -> RoundedRectangle {
+        RoundedRectangle(cornerRadius: radius, style: .continuous)
+    }
 }
 
 extension Array {

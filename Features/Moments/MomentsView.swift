@@ -64,7 +64,7 @@ struct MomentsView: View {
                         }.buttonStyle(.moonJelly).accessibilityLabel("发布动态")
                     }.padding(14)
                 }
-                .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .clipShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge))
                 HStack {
                     Text("最近动态").font(.title3.bold())
                     Spacer()
@@ -159,7 +159,7 @@ struct MomentsView: View {
                         }
                         .padding(16)
                         .moonGlassCard(radius: 22)
-                        .contentShape(RoundedRectangle(cornerRadius: 22))
+                        .contentShape(RoundedRectangle.moon(MoonStyle.Radius.xLarge))
                         .accessibilityElement(children: .contain)
                         // This is deliberately simultaneous: a vertical drag
                         // remains owned by the feed, while a stationary hold
@@ -277,8 +277,8 @@ struct MomentAttachmentPreview: View {
         }
         .frame(width: bounds.size.width, height: 210).clipped()
         }.frame(height: 210)
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .animation(.easeOut(duration: 0.16), value: isPlaying)
+        .clipShape(RoundedRectangle.moon(MoonStyle.Radius.large))
+        .animation(MoonStyle.Motion.quick, value: isPlaying)
     }
     private var attachmentFallback: some View {
         LinearGradient(colors: [MoonStyle.accent.opacity(0.72), .indigo.opacity(0.34)], startPoint: .topLeading, endPoint: .bottomTrailing)

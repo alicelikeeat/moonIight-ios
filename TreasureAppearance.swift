@@ -49,7 +49,7 @@ struct TreasureAppearanceSettings: View {
                     options.red = Double(r); options.green = Double(g); options.blue = Double(b)
                 }), supportsOpacity: false)
             }
-            TreasureBackgroundSurface(options: options).frame(height: 80).clipShape(RoundedRectangle(cornerRadius: 16))
+            TreasureBackgroundSurface(options: options).frame(height: 80).clipShape(RoundedRectangle.moon(MoonStyle.Radius.medium))
             Button("恢复系统背景") { options = TreasureAppearance() }
             }.listRowBackground(MoonLiquidRowBackground())
         }.moonLiquidList().navigationTitle("月藏图背景")

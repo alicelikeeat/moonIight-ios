@@ -98,7 +98,7 @@ struct Glass3DMediaThumbnail: View {
             let pixels = Int(side * 3)
             if let hit = Glass3DThumbnails.cached(url, pixels: pixels) { image = hit; return }
             let loaded = await Glass3DThumbnails.load(url, kind: kind, pixels: pixels)
-            withAnimation(.easeOut(duration: 0.2)) { image = loaded }
+            withAnimation(MoonStyle.Motion.quick) { image = loaded }
         }
         .accessibilityHidden(true)
     }
@@ -273,13 +273,13 @@ struct Glass3DMediaPicker: View {
         VStack(spacing: 6) {
             Image(systemName: symbol).font(.system(size: 18, weight: .semibold)).foregroundStyle(.white)
                 .frame(width: 42, height: 42)
-                .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing), in: RoundedRectangle.moon(MoonStyle.Radius.small))
             Text(title).font(.subheadline.weight(.semibold)).lineLimit(1)
             Text(detail).font(.caption2).foregroundStyle(.secondary).lineLimit(1)
         }
         .padding(.vertical, 12).padding(.horizontal, 6).frame(maxWidth: .infinity)
         .moonGlassCard(radius: 18)
-        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .contentShape(RoundedRectangle.moon(MoonStyle.Radius.large))
     }
 
     /// Built-in CC0 pack: textures and character poses, one tap to use.
@@ -300,7 +300,7 @@ struct Glass3DMediaPicker: View {
                     ForEach(assets) { asset in
                         Button { useStarter(asset) } label: {
                             Glass3DMediaThumbnail(url: Glass3DStarterPack.url(asset), kind: Glass3DStarterPack.kind(asset), side: 64, corner: 12)
-                                .overlay { if loadingStarter == asset.id { RoundedRectangle(cornerRadius: 12).fill(.black.opacity(0.35)); ProgressView().tint(.white) } }
+                                .overlay { if loadingStarter == asset.id { RoundedRectangle.moon(MoonStyle.Radius.small).fill(.black.opacity(0.35)); ProgressView().tint(.white) } }
                         }
                         .buttonStyle(.moonJelly)
                         .disabled(loadingStarter != nil)
@@ -360,7 +360,7 @@ struct Glass3DMediaPicker: View {
         }
         .buttonStyle(.moonJelly)
         .contextMenu { if !selecting { menu(item) } }
-        .animation(.easeOut(duration: 0.15), value: isSelected)
+        .animation(MoonStyle.Motion.quick, value: isSelected)
         .accessibilityLabel(item.kind.title + " " + item.title)
         .accessibilityIdentifier("glass3d-media-\(item.id)")
     }

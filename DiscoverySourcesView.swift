@@ -10,7 +10,7 @@ struct DiscoverySourcePanel: View {
     @State private var addingSource = false
     @State private var addingLinks = false
     @State private var importedMedia: [PhotosPickerItem] = []
-    private let accent = Color(red: 0.48, green: 0.45, blue: 0.30)
+    private let accent = MoonStyle.accent
 
     var body: some View {
         VStack(spacing: 0) {

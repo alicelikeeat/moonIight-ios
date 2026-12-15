@@ -41,7 +41,7 @@ struct WorldPrologueView: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(L10n.t("轻点跳过", "Tap to skip"))
         .task {
-            withAnimation(reducedMotion ? nil : .easeOut(duration: 0.25)) { shown = true }
+            withAnimation(reducedMotion ? nil : MoonStyle.Motion.standard) { shown = true }
             // UI tests hold the card so they can find and skip it; real
             // launches show it for about 1.5 s.
             let hold: UInt64 = ProcessInfo.processInfo.arguments.contains("--prologue-ui-tests") ? 20_000_000_000 : 1_500_000_000
